@@ -1,0 +1,37 @@
+{
+  "IN": {
+    "code": "IN",
+    "name": "India",
+    "currency_code": "INR",
+    "currency_symbol": "₹",
+    "languages": ["en", "hinglish"],
+    "shipping_sla": "Orders ship in 1–2 business days. Standard delivery takes 3–7 business days depending on pin code. Free shipping on ₹499+ (₹49 below).",
+    "catalog_prices": {
+      "classic_cold_brew_6pk": "₹540",
+      "hazelnut_cold_brew_6pk": "₹580",
+      "beans_250g": "₹399",
+      "instant_coffee_100g": "₹249"
+    },
+    "greeting": "Hey there! Welcome to Daily Brew India.",
+    "support_handover": "Please share your Order ID (e.g. DB10231) and our Daily Brew India support team will check this right away.",
+    "hinglish_handover": "Kripya apna Order ID (jaise DB10231) share karein — humari Daily Brew support team turant check karegi!",
+    "prompt_overlay": ""
+  },
+  "AE": {
+    "code": "AE",
+    "name": "Dubai / UAE",
+    "currency_code": "AED",
+    "currency_symbol": "AED",
+    "languages": ["en", "ar"],
+    "shipping_sla": "Orders dispatch within 1 business day from our Dubai hub. Same-day delivery in Dubai (orders before 2 PM GST) and next-day delivery across all UAE Emirates. Free shipping above AED 80.",
+    "catalog_prices": {
+      "classic_cold_brew_6pk": "AED 28",
+      "hazelnut_cold_brew_6pk": "AED 30",
+      "beans_250g": "AED 22",
+      "instant_coffee_100g": "AED 15"
+    },
+    "greeting": "Ahlan! Welcome to Daily Brew Dubai (أهلاً بك في Daily Brew دبي).",
+    "support_handover": "Please share your Order ID and our Dubai support team will assist you right away. / يرجى مشاركة رقم طلبك وسيساعدك فريق الدعم في دبي فوراً.",
+    "prompt_overlay": "COUNTRY CONTEXT (AE / Dubai):\n- Quote ONLY AED catalog prices: Classic Cold Brew 6-pack AED 28, Hazelnut Cold Brew 6-pack AED 30, Beans 250g AED 22, Instant Coffee 100g AED 15 (ignore INR prices in KB).\n- Shipping SLA: Orders dispatch within 1 business day from Dubai hub; same-day delivery in Dubai (before 2 PM GST), next-day across all UAE Emirates; free shipping above AED 80 (ignore India pin-code times).\n- Customers use English or Arabic; include a warm EN/Arabic greeting or support handover when helpful: \"Ahlan! Welcome to Daily Brew Dubai (أهلاً بك في Daily Brew دبي).\""
+  }
+}

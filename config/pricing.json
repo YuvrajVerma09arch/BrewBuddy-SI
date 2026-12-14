@@ -1,0 +1,42 @@
+{
+  "usd_to_inr": 85.0,
+  "formula": "((in_tokens * rate_in + out_tokens * rate_out) / 1_000_000) * usd_to_inr * 1000",
+  "models": {
+    "openai/gpt-oss-120b": {
+      "provider": "groq",
+      "tier": "big",
+      "input_per_1m_usd": 0.15,
+      "output_per_1m_usd": 0.60
+    },
+    "qwen/qwen3.8-27b": {
+      "provider": "groq",
+      "tier": "small",
+      "input_per_1m_usd": 0.08,
+      "output_per_1m_usd": 0.24
+    },
+    "openai/gpt-oss-20b": {
+      "provider": "groq",
+      "tier": "small",
+      "input_per_1m_usd": 0.075,
+      "output_per_1m_usd": 0.30
+    },
+    "gemini-3-flash-preview": {
+      "provider": "gemini",
+      "tier": "big",
+      "input_per_1m_usd": 0.15,
+      "output_per_1m_usd": 0.60
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "gemini",
+      "tier": "small",
+      "input_per_1m_usd": 0.075,
+      "output_per_1m_usd": 0.30
+    },
+    "deepseek/deepseek-v4.1-flash-1017-free": {
+      "provider": "tokenrouter",
+      "tier": "small",
+      "input_per_1m_usd": 0.0,
+      "output_per_1m_usd": 0.0
+    }
+  }
+}

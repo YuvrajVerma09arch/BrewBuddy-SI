@@ -1,0 +1,3 @@
+id: kb-010
+topic: brewing
+text: For the Instant Coffee iced or hot recipe, mix 1–2 teaspoons (2g) with 180 ml hot or chilled water or milk; add ice and sweetener to taste.

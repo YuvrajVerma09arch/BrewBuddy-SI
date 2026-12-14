@@ -1,0 +1,3 @@
+id: kb-011
+topic: brewing
+text: To serve Daily Brew Cold Brew, shake gently and serve chilled over ice straight from the bottle, or dilute 3:1 with milk or oat milk for an iced latte. Do not boil cold brew.

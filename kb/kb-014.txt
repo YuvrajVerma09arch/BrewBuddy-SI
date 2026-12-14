@@ -1,0 +1,3 @@
+id: kb-014
+topic: offers
+text: Active promo code BREW15 gives flat 15% off sitewide (minimum order ₹499, single use per order, cannot stack with pack-of-3 bundle discounts).

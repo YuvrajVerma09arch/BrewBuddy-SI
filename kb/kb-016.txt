@@ -1,0 +1,3 @@
+id: kb-016
+topic: orders
+text: Perishable cold brew cannot be returned once opened, but damaged, leaked, or warm-on-arrival bottles are replaced free or refunded within 48 hours of delivery when photos are shared with support.
