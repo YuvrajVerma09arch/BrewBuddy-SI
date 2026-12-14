@@ -115,6 +115,59 @@ def judge_answer(
             }
 
 
+def run_cache_probe(seed_question: str, active_provider: str) -> dict[str, Any]:
+    """Run exact, fuzzy, and negative-entity-guard cache probes in an isolated temp DB."""
+    fuzzy_query = "How can I make cold brew at home please?"
+    neg_guard_query = "How do I make instant coffee at home?"
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        probe_db = Path(tmp_dir) / "probe_cache.db"
+        optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=True, cache_db_path=probe_db)
+        exact_probe = optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
+        fuzzy_probe = optimized_answer(fuzzy_query, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
+        neg_guard_probe = optimized_answer(neg_guard_query, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
+
+    return {
+        "seed_question": seed_question,
+        "exact_query": seed_question,
+        "exact_result": {
+            "route": exact_probe["route"],
+            "cache_hit": exact_probe["cache_hit"],
+            "input_tokens": exact_probe["input_tokens"],
+            "output_tokens": exact_probe["output_tokens"],
+            "est_cost_inr": exact_probe["est_cost_inr"],
+            "latency_s": exact_probe["latency_s"],
+        },
+        "fuzzy_query": fuzzy_query,
+        "fuzzy_result": {
+            "route": fuzzy_probe["route"],
+            "cache_hit": fuzzy_probe["cache_hit"],
+            "input_tokens": fuzzy_probe["input_tokens"],
+            "output_tokens": fuzzy_probe["output_tokens"],
+            "est_cost_inr": fuzzy_probe["est_cost_inr"],
+            "latency_s": fuzzy_probe["latency_s"],
+        },
+        "negative_guard_query": neg_guard_query,
+        "negative_guard_result": {
+            "route": neg_guard_probe["route"],
+            "cache_hit": neg_guard_probe["cache_hit"],
+            "input_tokens": neg_guard_probe["input_tokens"],
+        },
+    }
+
+
+def refresh_cache_probe(provider: str | None = None) -> dict[str, Any]:
+    """Update only summary.cache_probe in an existing eval/judge_report.json."""
+    report_path = get_eval_dir() / "judge_report.json"
+    with report_path.open("r", encoding="utf-8") as fh:
+        report = json.load(fh)
+    active_provider = (provider or report.get("provider") or get_default_provider()).strip().lower()
+    questions = load_questions()
+    report["summary"]["cache_probe"] = run_cache_probe(questions[0], active_provider)
+    with report_path.open("w", encoding="utf-8") as fh:
+        json.dump(report, fh, indent=2, ensure_ascii=False)
+    return report
+
+
 def _pct_reduction(base_val: float, opt_val: float) -> float:
     if base_val <= 0:
         return 0.0
@@ -172,43 +225,7 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
         json.dump(optimized_results, fh, indent=2, ensure_ascii=False)
 
     # 3. Separate Cache Probe in an isolated temp DB (idempotent across runs)
-    seed_question = questions[0]  # "How do I make cold brew at home?"
-    fuzzy_query = "How can I make cold brew at home please?"
-    neg_guard_query = "How do I make instant coffee at home?"
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        probe_db = Path(tmp_dir) / "probe_cache.db"
-        optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=True, cache_db_path=probe_db)
-        exact_probe = optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
-        fuzzy_probe = optimized_answer(fuzzy_query, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
-        neg_guard_probe = optimized_answer(neg_guard_query, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
-
-    cache_probe = {
-        "seed_question": seed_question,
-        "exact_query": seed_question,
-        "exact_result": {
-            "route": exact_probe["route"],
-            "cache_hit": exact_probe["cache_hit"],
-            "input_tokens": exact_probe["input_tokens"],
-            "output_tokens": exact_probe["output_tokens"],
-            "est_cost_inr": exact_probe["est_cost_inr"],
-            "latency_s": exact_probe["latency_s"],
-        },
-        "fuzzy_query": fuzzy_query,
-        "fuzzy_result": {
-            "route": fuzzy_probe["route"],
-            "cache_hit": fuzzy_probe["cache_hit"],
-            "input_tokens": fuzzy_probe["input_tokens"],
-            "output_tokens": fuzzy_probe["output_tokens"],
-            "est_cost_inr": fuzzy_probe["est_cost_inr"],
-            "latency_s": fuzzy_probe["latency_s"],
-        },
-        "negative_guard_query": neg_guard_query,
-        "negative_guard_result": {
-            "route": neg_guard_probe["route"],
-            "cache_hit": neg_guard_probe["cache_hit"],
-            "input_tokens": neg_guard_probe["input_tokens"],
-        },
-    }
+    cache_probe = run_cache_probe(questions[0], active_provider)
 
     # 4. LLM-as-a-judge scoring for both Baseline and Optimized
     rows: list[dict[str, Any]] = []
@@ -352,6 +369,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run Daily Brew Part B Baseline vs Optimized Eval + LLM Judge")
     parser.add_argument("--provider", default=None, help="Override provider (groq|gemini|tokenrouter)")
     parser.add_argument("--pace", type=float, default=0.35, help="Pause seconds between LLM requests")
+    parser.add_argument("--refresh-cache-probe", action="store_true", help="Refresh only summary.cache_probe in eval/judge_report.json")
     args = parser.parse_args()
-    result = run_benchmark(provider=args.provider, pace_s=args.pace)
+    if args.refresh_cache_probe:
+        result = refresh_cache_probe(provider=args.provider)
+    else:
+        result = run_benchmark(provider=args.provider, pace_s=args.pace)
     _print_summary(result)
