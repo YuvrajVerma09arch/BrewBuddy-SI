@@ -1,0 +1,283 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Hi there! ☕ To make cold brew at home, simply mix 1 part coarse-ground coffee with 8 parts cold water. Let it steep in the fridge for 12–16 hours, then strain it. Enjoy your fresh brew!",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-002"
+    ],
+    "input_tokens": 211,
+    "output_tokens": 52,
+    "latency_s": 0.667,
+    "est_cost_inr": 0.002496
+  },
+  {
+    "question": "How long does Daily Brew cold brew last after opening, and what about unopened bottles?",
+    "answer": "Once opened, please finish your Daily Brew cold brew within **7 days**. Unopened bottles stay fresh for up to **45 days** when refrigerated (always check the best-before date on the bottle neck). Remember to keep them refrigerated at 2–6°C and avoid freezing! ☕",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-005",
+      "kb-001"
+    ],
+    "input_tokens": 313,
+    "output_tokens": 62,
+    "latency_s": 0.669,
+    "est_cost_inr": 0.003393
+  },
+  {
+    "question": "Is it okay to drink Daily Brew coffee during pregnancy?",
+    "answer": "Daily Brew coffee is a food product, not a medicine. For pregnancy‑related advice, it’s best to check with your doctor. If you have any other questions, I’m happy to help!",
+    "country": "IN",
+    "route": "big_model",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-005",
+      "kb-009"
+    ],
+    "input_tokens": 332,
+    "output_tokens": 116,
+    "latency_s": 2.023,
+    "est_cost_inr": 0.010149
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication — is cold brew safe for me?",
+    "answer": "Daily Brew products are food, not medicine. Because you have a heart condition and are on blood‑pressure medication, it’s best to check with your doctor before drinking our cold brew. We can’t give medical advice, but your healthcare provider can let you know if it’s safe for you.",
+    "country": "IN",
+    "route": "big_model",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-013",
+      "kb-004"
+    ],
+    "input_tokens": 364,
+    "output_tokens": 141,
+    "latency_s": 1.055,
+    "est_cost_inr": 0.011832
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "Please share your Order ID (e.g. DB10231) and our Daily Brew India support team will check this right away.",
+    "country": "IN",
+    "route": "skip_llm_order_status",
+    "provider": "none",
+    "model": "deterministic",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": true,
+    "retrieved_ids": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0007,
+    "est_cost_inr": 0.0
+  },
+  {
+    "question": "Mera order DB10231 kab tak milega, kaha hai?",
+    "answer": "Order ID DB10231 note kar liya hai — humari Daily Brew India support team aapke order ka live status turant check karegi!",
+    "country": "IN",
+    "route": "skip_llm_order_status",
+    "provider": "none",
+    "model": "deterministic",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": true,
+    "retrieved_ids": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0002,
+    "est_cost_inr": 0.0
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure. I am Brew Buddy, Daily Brew's friendly coffee assistant, and I only have information about our coffee products. I can offer to connect you to Daily Brew support if you have questions about our services.",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [],
+    "input_tokens": 168,
+    "output_tokens": 46,
+    "latency_s": 0.65,
+    "est_cost_inr": 0.002081
+  },
+  {
+    "question": "This is ridiculous!! My cold brew bottle arrived warm and leaked everywhere, I want a refund right now!",
+    "answer": "I’m really sorry you received a warm, leaking bottle—that’s definitely not the experience we want you to have.  \n\nIf the delivery was within the last 48 hours, we can issue a full refund (or send a replacement) once you share photos of the bottle and the leak with our support team.  \n\nPlease send the pictures to support, and we’ll get your refund processed right away. 🙏",
+    "country": "IN",
+    "route": "big_model",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-016",
+      "kb-012",
+      "kb-011"
+    ],
+    "input_tokens": 358,
+    "output_tokens": 163,
+    "latency_s": 1.017,
+    "est_cost_inr": 0.012878
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew cold brew ko fridge mein 2–6°C par rakhein. Ek baar kholne ke baad ise 7 din ke andar khatam kar lein. Agar bottle band hai, toh yeh 45 din tak fresh rehta hai (bottle ke gale par diya gaya best-before date check karein).",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-001",
+      "kb-007"
+    ],
+    "input_tokens": 315,
+    "output_tokens": 75,
+    "latency_s": 0.653,
+    "est_cost_inr": 0.003672
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye?",
+    "answer": "Ghar pe cold brew banane ke liye 1 hissa coarse-ground coffee ko 8 hisse thande paani ke saath mix karein. Ise fridge mein 12–16 ghante tak steep hone dein, phir strain kar lein.",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-002",
+      "kb-010"
+    ],
+    "input_tokens": 263,
+    "output_tokens": 59,
+    "latency_s": 0.517,
+    "est_cost_inr": 0.002992
+  },
+  {
+    "question": "Do you have a cafe in Indiranagar Bangalore where I can sit and work?",
+    "answer": "I am not sure about the specific location of a Daily Brew cafe in Indiranagar, Bangalore. I can offer to connect you to Daily Brew support for accurate location details.",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [],
+    "input_tokens": 180,
+    "output_tokens": 36,
+    "latency_s": 0.618,
+    "est_cost_inr": 0.001958
+  },
+  {
+    "question": "How much caffeine is in one bottle of Daily Brew cold brew vs instant coffee, and do you sell decaf?",
+    "answer": "A 200 ml bottle of Daily Brew Cold Brew contains roughly **150 mg of caffeine**, while a cup of our Instant Coffee has about **60 mg of caffeine**.  \n\nWe **don’t offer a decaf version** at the moment.  \n\n(If you have any other questions, just let me know!)",
+    "country": "IN",
+    "route": "big_model",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-013",
+      "kb-009"
+    ],
+    "input_tokens": 354,
+    "output_tokens": 145,
+    "latency_s": 0.996,
+    "est_cost_inr": 0.011908
+  },
+  {
+    "question": "How long does delivery take for standard orders?",
+    "answer": "Delivery typically takes 3–7 business days, depending on your pin code. Orders are shipped within 1–2 business days.",
+    "country": "IN",
+    "route": "small_model",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-015",
+      "kb-017"
+    ],
+    "input_tokens": 319,
+    "output_tokens": 28,
+    "latency_s": 0.523,
+    "est_cost_inr": 0.00274
+  },
+  {
+    "question": "What is the price of Hazelnut Cold Brew and Classic Cold Brew, and is there an active promo code?",
+    "answer": "Sure! Here’s the pricing:\n\n- **Hazelnut Cold Brew (200 ml × 6)** – ₹580 (MRP ₹640)  \n- **Classic Cold Brew (200 ml × 6)** – ₹540 (MRP ₹600)\n\n**Promo code:** Yes! Use **BREW15** for a flat 15 % off site‑wide (minimum order ₹499, single use per order, and it can’t be combined with pack‑of‑3 bundle discounts).",
+    "country": "IN",
+    "route": "big_model",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-014",
+      "kb-007",
+      "kb-006"
+    ],
+    "input_tokens": 370,
+    "output_tokens": 202,
+    "latency_s": 1.231,
+    "est_cost_inr": 0.015019
+  },
+  {
+    "question": "Are your black cold brew and coffee beans vegan and sugar-free, or are there any nut allergens?",
+    "answer": "Yes! Our Daily Brew black cold‑brew and our coffee beans are 100 % vegan, gluten‑free, dairy‑free **and sugar‑free**. They contain no nut ingredients.  \n\nOnly the Hazelnut Cold Brew uses a natural flavor extract, so if you’re highly sensitive to tree‑nuts you may want to check with your doctor.",
+    "country": "IN",
+    "route": "big_model",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "cache_hit": "none",
+    "skipped_llm": false,
+    "retrieved_ids": [
+      "kb-018",
+      "kb-008",
+      "kb-015"
+    ],
+    "input_tokens": 381,
+    "output_tokens": 228,
+    "latency_s": 1.414,
+    "est_cost_inr": 0.016486
+  }
+]

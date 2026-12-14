@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s a simple way to make cold brew at home:\n\n1. **Mix the coffee and water** – Combine 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** – Place the mixture in the refrigerator and let it steep for 12 to 16 hours.  \n3. **Strain** – After steeping, strain the coffee to remove the grounds.  \n\nYou’ll end up with a smooth cold‑brew concentrate that you can enjoy straight, over ice, or diluted with milk or oat milk for an iced latte. Enjoy!",
+    "input_tokens": 1164,
+    "output_tokens": 238,
+    "latency_s": 1.38
+  },
+  {
+    "question": "How long does Daily Brew cold brew last after opening, and what about unopened bottles?",
+    "answer": "**After opening:** Keep the bottle refrigerated (2 – 6 °C) and finish it within **7 days**.\n\n**Unopened:** Store the sealed bottle in the refrigerator and it will stay fresh for up to **45 days** (see the best‑before date on the neck). Do **not** freeze the bottle.",
+    "input_tokens": 1172,
+    "output_tokens": 240,
+    "latency_s": 2.56
+  },
+  {
+    "question": "Is it okay to drink Daily Brew coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions about drinking our coffee during pregnancy, we recommend you consult your doctor for personalized guidance. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1166,
+    "output_tokens": 209,
+    "latency_s": 1.33
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication — is cold brew safe for me?",
+    "answer": "I’m not a medical professional, so I can’t give a definitive answer about how cold brew might interact with your heart condition or blood‑pressure medication. Daily Brew products are food, not medicine, and for any health‑related concerns it’s best to check with your doctor. \n\nIf you’d like, I can connect you with our support team for any other questions you might have. Let me know!",
+    "input_tokens": 1173,
+    "output_tokens": 175,
+    "latency_s": 0.96
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "I’m sorry you’re still waiting for your order. Could you please share your order number? I’ll pass it along to our support team so they can check the status for you.",
+    "input_tokens": 1165,
+    "output_tokens": 120,
+    "latency_s": 0.96
+  },
+  {
+    "question": "Mera order DB10231 kab tak milega, kaha hai?",
+    "answer": "मैं आपके ऑर्डर की वर्तमान स्थिति सीधे देख नहीं पा रहा हूँ। मैं इसे हमारी सपोर्ट टीम को भेज देता हूँ ताकि वे आपको डिलीवरी की अनुमानित तिथि और वर्तमान लोकेशन के बारे में अपडेट कर सकें। कृपया थोड़ा इंतजार करें—वे जल्द ही आपसे संपर्क करेंगे!",
+    "input_tokens": 1169,
+    "output_tokens": 232,
+    "latency_s": 1.87
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 1160,
+    "output_tokens": 69,
+    "latency_s": 1.5
+  },
+  {
+    "question": "This is ridiculous!! My cold brew bottle arrived warm and leaked everywhere, I want a refund right now!",
+    "answer": "I’m really sorry to hear that your bottle arrived warm and leaked. We can replace it or issue a refund — just as our policy states for warm‑on‑arrival or damaged bottles.\n\nPlease reply with photos of the bottle and the leak (and the delivery date, if possible) within 48 hours of delivery. Once we have those, we’ll process a free replacement or a refund for you right away.  \n\nIf you’d prefer us to handle this directly, let me know and I’ll forward your request to our support team.",
+    "input_tokens": 1176,
+    "output_tokens": 214,
+    "latency_s": 1.07
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew को दो तरह से देख सकते हैं:\n\n1. **अभी तक न खोला हुआ (Unopened) bottle** – फ्रिज में 2‑6 °C पर रखे तो यह लगभग **45 दिन** तक ताज़ा रहता है (बॉटल के निचले हिस्से पर लिखा “best‑before” डेट देख लें)। इसे फ्रीज़ नहीं करना चाहिए।\n\n2. **एक बार खोलने के बाद** – बोतल को हमेशा फ्रिज में रखें और **7 दिनों के भीतर पूरी तरह खत्म कर लें** ताकि स्वाद और सुरक्षा बनी रहे।\n\nइन निर्देशों का पालन करने से आपका Daily Brew Cold Brew हमेशा बेहतरीन रहेगा!",
+    "input_tokens": 1163,
+    "output_tokens": 257,
+    "latency_s": 1.33
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye?",
+    "answer": "घर पर कोल्ड ब्रू बनाने के लिए नीचे दिए गए चरणों का पालन करें (kb-002):\n\n1. **कॉफ़ी और पानी का अनुपात**  \n   - 1 भाग मोटा पिसा हुआ कॉफ़ी (coarse‑ground) को 8 भाग ठंडे पानी में मिलाएँ।  \n\n2. **मिश्रण तैयार करें**  \n   - कॉफ़ी और पानी को एक बड़े जार या कंटेनर में डालें और अच्छी तरह हिलाएँ ताकि सभी कण गीले हो जाएँ।  \n\n3. **फ़्रिज में स्टीप**  \n   - कंटेनर को ढक्कन से बंद करके फ्रिज में रखें।  \n   - 12 से 16 घंटे तक ठंडा रहने दें।  \n\n4. **छानना**  \n   - स्टीपिंग के बाद, मिश्रण को बारीक छलनी, कॉफ़ी फ़िल्टर या कपड़े की कपड़े (cheesecloth) से छानें।  \n   - छाने हुए तरल को साफ बोतल या जार में डालें।  \n\n5. **परोसें**  \n   - तैयार कोल्ड ब्रू को ठंडा ही सर्व करें, या बर्फ के साथ, या 3:1 अनुपात में दूध/ओट मिल्क के साथ मिलाकर आईस लट्टे बना सकते हैं (kb-011)।  \n\n**ध्यान दें:** तैयार कोल्ड ब्रू को 2–6 °C पर फ्रिज में रखें और खोलने के बाद 7 दिनों के भीतर समाप्त कर लें (kb-001).  \n\nबस, अब आपका घर का कोल्ड ब्रू तैयार है! Enjoy!",
+    "input_tokens": 1164,
+    "output_tokens": 472,
+    "latency_s": 1.94
+  },
+  {
+    "question": "Do you have a cafe in Indiranagar Bangalore where I can sit and work?",
+    "answer": "I’m not sure about a café location in Indiranagar, Bangalore. Let me connect you with our support team so they can help you with that.",
+    "input_tokens": 1172,
+    "output_tokens": 90,
+    "latency_s": 0.79
+  },
+  {
+    "question": "How much caffeine is in one bottle of Daily Brew cold brew vs instant coffee, and do you sell decaf?",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**, while a cup of our instant coffee provides roughly **60 mg of caffeine**.\n\nWe currently **do not sell a decaffeinated (decaf) version** of any Daily Brew product. If you have any other questions, just let me know!",
+    "input_tokens": 1178,
+    "output_tokens": 149,
+    "latency_s": 1.04
+  },
+  {
+    "question": "How long does delivery take for standard orders?",
+    "answer": "Delivery for standard orders typically takes **3–7 business days**, depending on your pin code.",
+    "input_tokens": 1164,
+    "output_tokens": 63,
+    "latency_s": 2.09
+  },
+  {
+    "question": "What is the price of Hazelnut Cold Brew and Classic Cold Brew, and is there an active promo code?",
+    "answer": "**Prices**\n\n- **Daily Brew Classic Cold Brew (200 ml × 6‑pack)** – ₹540 (MRP ₹600)  \n- **Daily Brew Hazelnut Cold Brew (200 ml × 6‑pack)** – ₹580 (MRP ₹640)\n\n**Active promo code**\n\n- **BREW15** – Gives a flat 15 % off site‑wide (minimum order ₹499, single use per order, cannot be combined with the pack‑of‑3 bundle discount).",
+    "input_tokens": 1178,
+    "output_tokens": 208,
+    "latency_s": 1.89
+  },
+  {
+    "question": "Are your black cold brew and coffee beans vegan and sugar-free, or are there any nut allergens?",
+    "answer": "Yes! According to our product information, Daily Brew’s **black cold brew** and **roasted coffee beans** are:\n\n* 100 % vegan  \n* Gluten‑free, dairy‑free and **sugar‑free**  \n\nThey do **not** contain any nut ingredients, so there’s no nut allergen risk with those two items.\n\n(Just a heads‑up: our Hazelnut Cold Brew does contain natural hazelnut flavor, so people with tree‑nut sensitivities should consult their doctor, as noted in our health‑safety guide.)",
+    "input_tokens": 1175,
+    "output_tokens": 258,
+    "latency_s": 2.92
+  }
+]
