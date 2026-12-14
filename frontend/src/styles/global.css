@@ -261,15 +261,16 @@ h4 {
   color: var(--muted-roast);
 }
 
-/* Floating Pill Nav Tabs */
+/* Floating Pill Nav Tabs — stacked full-width on mobile, row at >=768px.
+   (Row wrap at 375px squeezed/overlapped the two tab pills.) */
 .nav-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-2);
   padding: 0.375rem;
   background: var(--bg-warm-tint);
   border: var(--border-coffee);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card-sm);
   width: 100%;
 }
@@ -277,11 +278,14 @@ h4 {
 @media (min-width: 768px) {
   .nav-tabs {
     width: auto;
+    flex-direction: row;
+    border-radius: var(--radius-pill);
   }
 }
 
 .nav-tab {
   flex: 1 1 auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
