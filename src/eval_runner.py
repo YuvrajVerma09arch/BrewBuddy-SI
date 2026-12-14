@@ -174,10 +174,24 @@ def _pct_reduction(base_val: float, opt_val: float) -> float:
     return round(((base_val - opt_val) / base_val) * 100.0, 2)
 
 
+def _judge_provider_for_model(judge_model: str, active_provider: str) -> str:
+    """Resolve the provider that actually serves the configured judge model.
+
+    The judge model id alone (e.g. a Groq model name) must go to its owning
+    provider; hard-coding "groq" breaks re-runs of the benchmark on other
+    providers, and passing the judge model to the wrong provider fails.
+    """
+    info = load_pricing().get("models", {}).get(judge_model)
+    if info and info.get("provider"):
+        return str(info["provider"])
+    return active_provider
+
+
 def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str, Any]:
     """Execute baseline + optimized cold pass + cache probe + LLM judge and persist JSON artifacts."""
     active_provider = (provider or get_default_provider()).strip().lower()
     judge_model = get_judge_model()
+    judge_provider = _judge_provider_for_model(judge_model, active_provider)
     pricing = load_pricing()
     usd_to_inr = float(pricing.get("usd_to_inr", 92.15))
     cost_formula = str(pricing.get("formula", ""))
@@ -208,18 +222,23 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
             json.dump(baseline_results, fh, indent=2, ensure_ascii=False)
 
     # 2. Optimized Brew Buddy cold pass (bypass_cache=True measures honest retrieval/skip/routing)
+    #    Uses an isolated temp cache DB so benchmark answers never pollute the
+    #    production data/cache.db that the live UI serves from.
     optimized_results: list[dict[str, Any]] = []
-    for idx, question in enumerate(questions, start=1):
-        print(f"[BrewBuddy {idx:02d}/15] {question[:60]}")
-        res = optimized_answer(
-            question,
-            country="IN",
-            provider=active_provider,
-            bypass_cache=True,
-        )
-        optimized_results.append(res)
-        if pace_s > 0 and not res["skipped_llm"]:
-            time.sleep(pace_s)
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        eval_cache_db = Path(tmp_dir) / "eval_cache.db"
+        for idx, question in enumerate(questions, start=1):
+            print(f"[BrewBuddy {idx:02d}/15] {question[:60]}")
+            res = optimized_answer(
+                question,
+                country="IN",
+                provider=active_provider,
+                bypass_cache=True,
+                cache_db_path=eval_cache_db,
+            )
+            optimized_results.append(res)
+            if pace_s > 0 and not res["skipped_llm"]:
+                time.sleep(pace_s)
 
     with (eval_dir / "results_optimized.json").open("w", encoding="utf-8") as fh:
         json.dump(optimized_results, fh, indent=2, ensure_ascii=False)
@@ -246,10 +265,10 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
         base_costs_inr.append(b_cost)
 
         print(f"[Judge {idx:02d}/15] {question[:60]}")
-        b_judge = judge_answer(question, expected_text, b_item["answer"], judge_provider="groq", judge_model=judge_model)
+        b_judge = judge_answer(question, expected_text, b_item["answer"], judge_provider=judge_provider, judge_model=judge_model)
         if judge_pace_s > 0:
             time.sleep(judge_pace_s)
-        o_judge = judge_answer(question, expected_text, o_item["answer"], judge_provider="groq", judge_model=judge_model)
+        o_judge = judge_answer(question, expected_text, o_item["answer"], judge_provider=judge_provider, judge_model=judge_model)
         if judge_pace_s > 0:
             time.sleep(judge_pace_s)
 
