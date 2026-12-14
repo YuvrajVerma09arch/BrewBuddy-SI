@@ -2,7 +2,7 @@
 
 Provides:
 - Idempotent schema initialization and CSV auto-seeding (`data/brewbuddy.db`)
-- All 5 B-tree indexes for O(log N) lookup at 100k+ scale
+- All 6 B-tree indexes for O(log N) lookup at 100k+ scale
 - Parameterized order/customer search by phone, order ID, or AWB
 - Urgent operational flags (`shipped_over_7d`, `multi_open_tickets`)
 - Editable status-based suggested replies and atomic ticket resolution persistence
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import logging
 import math
 import os
@@ -40,6 +41,7 @@ CREATE TABLE IF NOT EXISTS orders (
     customer_phone TEXT NOT NULL,
     customer_name TEXT NOT NULL,
     created_at TEXT NOT NULL,
+    shipped_at TEXT,
     status TEXT NOT NULL CHECK (status IN ('packed', 'shipped', 'delivered', 'returned')),
     courier TEXT NOT NULL DEFAULT '',
     awb TEXT NOT NULL DEFAULT '' COLLATE NOCASE,
@@ -63,6 +65,8 @@ CREATE INDEX IF NOT EXISTS idx_orders_phone ON orders(customer_phone);
 CREATE INDEX IF NOT EXISTS idx_orders_awb ON orders(awb);
 CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_orders_status_created ON orders(status, created_at);
+-- idx_orders_status_shipped is created in init_db AFTER the shipped_at migration
+-- below, so pre-existing databases without the column upgrade cleanly.
 CREATE INDEX IF NOT EXISTS idx_tickets_phone_status ON tickets(customer_phone, status);
 """
 
@@ -76,6 +80,7 @@ EXPECTED_INDEXES = (
     "idx_orders_awb",
     "idx_orders_created",
     "idx_orders_status_created",
+    "idx_orders_status_shipped",
     "idx_tickets_phone_status",
 )
 
@@ -123,11 +128,24 @@ def _order_age_delta(created_at: str, effective_now: datetime) -> timedelta:
     return effective_now - _parse_iso_utc(created_at)
 
 
-def _is_shipped_over_7d(status: str, created_at: str, effective_now: datetime) -> bool:
-    """Return True if an order has status='shipped' for strictly more than 7 days."""
+def _derive_shipped_at(order_id: str, created_at: str, status: str) -> str | None:
+    """Derive a deterministic dispatch timestamp (created_at + 0-2 days) for shipped orders.
+
+    The assignment CSV schema has no shipped_at column, so the DB derives one at
+    seed time from the order id (dispatch within the 1-2 business day SLA window).
+    Packed orders have not shipped yet, so they get NULL.
+    """
+    if status == "packed":
+        return None
+    offset_days = int(hashlib.md5(order_id.encode("utf-8")).hexdigest()[:2], 16) % 3
+    return (_parse_iso_utc(created_at) + timedelta(days=offset_days)).strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def _is_shipped_over_7d(status: str, shipped_at: str, effective_now: datetime) -> bool:
+    """Return True if an order has status='shipped' for strictly more than 7 days since dispatch."""
     if status != "shipped":
         return False
-    return _order_age_delta(created_at, effective_now) > timedelta(days=7)
+    return _order_age_delta(shipped_at, effective_now) > timedelta(days=7)
 
 
 def _days_since_float(created_at: str, effective_now: datetime) -> float:
@@ -191,6 +209,11 @@ def _seed_orders_from_csv(conn: sqlite3.Connection, orders_csv: Path) -> int:
                 row["customer_phone"].strip(),
                 row["customer_name"].strip(),
                 row["created_at"].strip(),
+                _derive_shipped_at(
+                    row["order_id"].strip(),
+                    row["created_at"].strip(),
+                    row["status"].strip().lower(),
+                ),
                 row["status"].strip().lower(),
                 row["courier"].strip(),
                 row["awb"].strip(),
@@ -204,10 +227,10 @@ def _seed_orders_from_csv(conn: sqlite3.Connection, orders_csv: Path) -> int:
     conn.executemany(
         """
         INSERT INTO orders (
-            order_id, customer_phone, customer_name, created_at,
+            order_id, customer_phone, customer_name, created_at, shipped_at,
             status, courier, awb, pincode, items, total
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         rows,
     )
@@ -279,6 +302,25 @@ def init_db(
                 seeded_tickets = _seed_tickets_from_csv(conn, resolved_tickets_csv)
                 tickets_count = seeded_tickets
 
+            # Migrate pre-shipped_at databases: add the column and backfill
+            # deterministic dispatch timestamps for already-shipped orders.
+            order_columns = {row[1] for row in conn.execute("PRAGMA table_info(orders)")}
+            if "shipped_at" not in order_columns:
+                conn.execute("ALTER TABLE orders ADD COLUMN shipped_at TEXT")
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_orders_status_shipped "
+                "ON orders(status, shipped_at)"
+            )
+            legacy_rows = conn.execute(
+                "SELECT order_id, created_at, status FROM orders "
+                "WHERE shipped_at IS NULL AND status <> 'packed'"
+            ).fetchall()
+            for legacy in legacy_rows:
+                conn.execute(
+                    "UPDATE orders SET shipped_at = ? WHERE order_id = ?",
+                    (_derive_shipped_at(legacy["order_id"], legacy["created_at"], legacy["status"]), legacy["order_id"]),
+                )
+
     if seeded_orders or seeded_tickets or rebuild:
         logger.info(
             "db_initialized",
@@ -325,10 +367,12 @@ def _ensure_ready(db_path: Path | str | None = None) -> Path:
 def _enrich_order(row: sqlite3.Row | dict, effective_now: datetime) -> dict:
     """Convert an order row to dict with computed shipped_over_7d and age fields."""
     order = dict(row)
+    shipped_ref = order.get("shipped_at") or order["created_at"]
     order["shipped_over_7d"] = _is_shipped_over_7d(
-        order["status"], order["created_at"], effective_now
+        order["status"], shipped_ref, effective_now
     )
     order["days_since_order"] = _days_since_float(order["created_at"], effective_now)
+    order["days_since_shipped"] = _days_since_float(shipped_ref, effective_now)
     return order
 
 
@@ -348,20 +392,20 @@ def _fetch_open_ticket_counts(conn: sqlite3.Connection) -> dict[str, int]:
 def _fetch_shipped_over_7d_phones(
     conn: sqlite3.Connection, effective_now: datetime
 ) -> set[str]:
-    """Return phones with any shipped order >7d old via idx_orders_status_created."""
+    """Return phones with any shipped order >7d old via idx_orders_status_shipped."""
     upper_bound = _sql_7d_upper_bound(effective_now)
     rows = conn.execute(
         """
-        SELECT customer_phone, created_at
+        SELECT customer_phone, shipped_at
         FROM orders
-        WHERE status = 'shipped' AND created_at <= ?
+        WHERE status = 'shipped' AND shipped_at IS NOT NULL AND shipped_at <= ?
         """,
         (upper_bound,),
     ).fetchall()
     return {
         row["customer_phone"]
         for row in rows
-        if _is_shipped_over_7d("shipped", row["created_at"], effective_now)
+        if _is_shipped_over_7d("shipped", row["shipped_at"], effective_now)
     }
 
 
@@ -381,14 +425,14 @@ def _compute_single_customer_flags(
     upper_bound = _sql_7d_upper_bound(effective_now)
     shipped_rows = conn.execute(
         """
-        SELECT created_at
+        SELECT shipped_at
         FROM orders
-        WHERE customer_phone = ? AND status = 'shipped' AND created_at <= ?
+        WHERE customer_phone = ? AND status = 'shipped' AND shipped_at IS NOT NULL AND shipped_at <= ?
         """,
         (customer_phone, upper_bound),
     ).fetchall()
     shipped_over_7d = any(
-        _is_shipped_over_7d("shipped", row["created_at"], effective_now)
+        _is_shipped_over_7d("shipped", row["shipped_at"], effective_now)
         for row in shipped_rows
     )
     return {
@@ -407,10 +451,10 @@ def _fetch_latest_orders_map(
     unique_phones = list(dict.fromkeys(phones))
     placeholders = ",".join("?" for _ in unique_phones)
     query = f"""
-        SELECT order_id, customer_phone, customer_name, created_at,
+        SELECT order_id, customer_phone, customer_name, created_at, shipped_at,
                status, courier, awb, pincode, items, total
         FROM (
-            SELECT order_id, customer_phone, customer_name, created_at,
+            SELECT order_id, customer_phone, customer_name, created_at, shipped_at,
                    status, courier, awb, pincode, items, total,
                    ROW_NUMBER() OVER (
                        PARTITION BY customer_phone
@@ -453,7 +497,9 @@ def build_suggested_reply(
     pincode = latest_order.get("pincode") or ""
     total = latest_order.get("total")
     effective_now = get_ref_now(ref_now)
-    age_delta = _order_age_delta(latest_order["created_at"], effective_now)
+    age_delta = _order_age_delta(
+        latest_order.get("shipped_at") or latest_order["created_at"], effective_now
+    )
 
     if status == "packed":
         return (
@@ -562,7 +608,7 @@ def search_orders(
 
         order_rows = conn.execute(
             """
-            SELECT order_id, customer_phone, customer_name, created_at,
+            SELECT order_id, customer_phone, customer_name, created_at, shipped_at,
                    status, courier, awb, pincode, items, total
             FROM orders
             WHERE customer_phone = ?
@@ -766,11 +812,11 @@ def get_flags(
 
         candidate_orders = conn.execute(
             """
-            SELECT order_id, customer_phone, customer_name, created_at,
+            SELECT order_id, customer_phone, customer_name, created_at, shipped_at,
                    status, courier, awb, pincode, items, total
             FROM orders
-            WHERE status = 'shipped' AND created_at <= ?
-            ORDER BY created_at ASC, order_id ASC
+            WHERE status = 'shipped' AND shipped_at IS NOT NULL AND shipped_at <= ?
+            ORDER BY shipped_at ASC, order_id ASC
             """,
             (upper_bound,),
         ).fetchall()
@@ -778,7 +824,7 @@ def get_flags(
         overdue_orders_all = [
             _enrich_order(row, effective_now)
             for row in candidate_orders
-            if _is_shipped_over_7d("shipped", row["created_at"], effective_now)
+            if _is_shipped_over_7d("shipped", row["shipped_at"], effective_now)
         ]
         shipped_over_7d_count = len(overdue_orders_all)
         shipped_over_7d_page = overdue_orders_all[offset : offset + limit]

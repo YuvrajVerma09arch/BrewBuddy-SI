@@ -329,7 +329,7 @@ export function SupportDeskTab({ onOpenCountChange }) {
                         </span>
                         {order.shipped_over_7d && (
                           <span className="badge badge--urgent">
-                            &gt; 7d ({order.days_since_order}d)
+                            &gt; 7d ({order.days_since_shipped ?? order.days_since_order}d)
                           </span>
                         )}
                       </div>
@@ -452,7 +452,7 @@ export function SupportDeskTab({ onOpenCountChange }) {
                     onClick={() => runSearch(ord.order_id)}
                   >
                     <span className="mono">{ord.order_id}</span> · {ord.customer_name} (
-                    {ord.days_since_order}d)
+                    {ord.days_since_shipped ?? ord.days_since_order}d)
                   </button>
                 ))}
               </div>
@@ -659,7 +659,7 @@ export function SupportDeskTab({ onOpenCountChange }) {
                                 </span>
                                 {order.shipped_over_7d && (
                                   <span className="badge badge--urgent">
-                                    {order.days_since_order}d old
+                                    {order.days_since_shipped ?? order.days_since_order}d since shipped
                                   </span>
                                 )}
                                 <strong className="mono">₹{order.total}</strong>

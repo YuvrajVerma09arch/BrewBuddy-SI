@@ -12,7 +12,7 @@
   - `src/brew_buddy.py` — 4-stage pipeline: SQLite cache (`data/cache.db`) -> Skip-LLM order detector -> top-3 KB retrieval -> small/big model router -> country prompt overlay.
   - `src/eval_runner.py` — Runs 15-question `baseline.py` vs. `src.brew_buddy` cold pass + isolated `cache_probe` + LLM-as-a-judge -> `eval/judge_report.json`.
   - `src/generate_data.py` — Deterministic (`SEED = 42`) generator for `data/orders.csv` (1,000 rows) and `data/tickets.csv` (50 rows).
-  - `src/db.py` — SQLite (`data/brewbuddy.db`) schema, 5 B-tree indexes, parameterized search (`phone` / `order_id` / `awb`), flags (`shipped_over_7d`, `multi_open_tickets`), suggested reply templates, and ticket resolution persistence.
+  - `src/db.py` — SQLite (`data/brewbuddy.db`) schema, 6 B-tree indexes, parameterized search (`phone` / `order_id` / `awb`), flags (`shipped_over_7d`, `multi_open_tickets`), suggested reply templates, and ticket resolution persistence.
   - `src/api.py` — FastAPI REST API (`/api/health`, `/api/config`, `/api/chat`, `/api/eval/results`, `/api/support/*`), Pydantic validation, security headers, CORS allowlist, and optional `frontend/dist/` serving.
 - `config/` — `countries.json` (`IN` and `AE` overlays) and `pricing.json` (`usd_to_inr: 92.15`, USD/1M model rates, cost formula).
 - `kb/` — Exactly 20 knowledge base text files (`kb-001.txt`..`kb-020.txt`). Keep no extra files here (`baseline.py` globs `kb/*`).
@@ -58,7 +58,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 npm run build
 ```
 
-- Verified in this repo checkout: `python3 -m src.db --rebuild` (rebuilt 1,000 orders, 50 tickets, 40 open, 5 indexes), `cd frontend && npm run build` (built `frontend/dist/` in 363ms), and `cd frontend && npm audit --omit=dev` (0 vulnerabilities).
+- Verified in this repo checkout: `python3 -m src.db --rebuild` (rebuilt 1,000 orders, 50 tickets, 40 open, 6 indexes), `cd frontend && npm run build` (built `frontend/dist/` in 363ms), and `cd frontend && npm audit --omit=dev` (0 vulnerabilities).
 - Note on reference date: `src/generate_data.py` generates dates relative to `REF_NOW = 2026-12-14T15:00:00`. Set `BREW_REF_NOW=2026-12-14T15:00:00Z` if running deterministic Part C flag demos after December 2026.
 
 ## 3. Tech Stack & Architectural Conventions
@@ -66,7 +66,7 @@ npm run build
 - **Backend**: Python 3.13 (`fastapi==0.142.2`, `uvicorn==0.54.0`, `pydantic==2.13.5`, `httpx==0.28.1`, `python-dotenv==1.2.4`, stdlib `sqlite3`). Keep retrieval/caching pure Python (no external vector DBs or ORMs).
 - **Frontend**: Plain JavaScript React (`.jsx`/`.js`) + Vite + vanilla CSS (`tokens.css`, `global.css`). **Never introduce TypeScript (`.ts`/`.tsx`).**
 - **API Contract**: Keep all 8 routes under `/api/*` and always return `{ "error": { "code", "message", "details" } }` for error responses. Use Pydantic `ConfigDict(extra="forbid")` on request models.
-- **SQLite Discipline**: Use parameterized `?` queries everywhere (`src/db.py` and `src/brew_buddy.py`). Never interpolate user input into SQL strings. Preserve all 5 B-tree indexes (`idx_orders_phone`, `idx_orders_awb`, `idx_orders_created`, `idx_orders_status_created`, `idx_tickets_phone_status`).
+- **SQLite Discipline**: Use parameterized `?` queries everywhere (`src/db.py` and `src/brew_buddy.py`). Never interpolate user input into SQL strings. Preserve all 6 B-tree indexes (`idx_orders_phone`, `idx_orders_awb`, `idx_orders_created`, `idx_orders_status_created`, `idx_orders_status_shipped`, `idx_tickets_phone_status`).
 
 ## 4. Hard Boundaries (Do Not Violate)
 

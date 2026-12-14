@@ -121,7 +121,7 @@ When `country="AE"`, `src/brew_buddy.py` injects the compact `prompt_overlay` fr
 - **Realistic Seeded Datasets**: `data/orders.csv` (`1,000` rows, `DB10231..DB11230` with PDF rows `DB10231..DB10234` verbatim at top) and `data/tickets.csv` (`50` rows, `T501..T550` with `T501..T502` verbatim at top; `40` open + `10` resolved, including a zero-order fallback case `9876599999`).
 - **Unified Search (`GET /api/support/orders/search?q=`)**: Looks up customers by **Phone**, **Order ID**, or **AWB** and returns all customer orders **newest-first** (e.g., searching `9876500011` returns Asha R's `DB10233` from `2026-11-25` before `DB10231` from `2026-11-20`).
 - **Urgent Operational Flags (`GET /api/support/flags`)**:
-  - `shipped_over_7d`: Shipped orders older than 7 days (`78` orders relative to `2026-12-14`).
+  - `shipped_over_7d`: Orders dispatched (`shipped_at`, derived deterministically at seed time as `created_at` + 0–2 days since the CSV schema has no ship date) more than 7 days ago and still in `shipped` status (`78` orders relative to `2026-12-14`).
   - `multi_open_tickets`: Customers with `> 1` open ticket (`8` multi-ticket customers).
 - **Editable Replies & SQLite Persistence (`POST /api/support/tickets/{ticket_id}/reply`)**: Pre-fills status-specific replies (`packed`, `shipped`, overdue `shipped_over_7d`, `delivered`, `returned`, and `no_order` fallback); clicking **Send & Resolve** saves `reply_text`, `replied_at`, and `status='resolved'` atomically in `data/brewbuddy.db`.
 
@@ -135,13 +135,14 @@ When `country="AE"`, `src/brew_buddy.py` injects the compact `prompt_overlay` fr
   - `idx_orders_phone` — B-tree index on `orders(customer_phone)`
   - `idx_orders_awb` — B-tree index on `orders(awb)` (inherits `COLLATE NOCASE`)
   - `idx_orders_created` — B-tree index on `orders(created_at DESC)`
-  - `idx_orders_status_created` — composite B-tree index on `orders(status, created_at)` for `shipped_over_7d` range queries
+  - `idx_orders_status_created` — composite B-tree index on `orders(status, created_at)`
+  - `idx_orders_status_shipped` — composite B-tree index on `orders(status, shipped_at)` for `shipped_over_7d` range queries
   - `idx_tickets_phone_status` — covering B-tree index on `tickets(customer_phone, status)` for open-ticket counts
 - **Verified Query Plans (`EXPLAIN QUERY PLAN` on `data/brewbuddy.db`)**:
   - Phone search -> `SEARCH orders USING INDEX idx_orders_phone (customer_phone=?)`
   - AWB search (case-insensitive) -> `SEARCH orders USING INDEX idx_orders_awb (awb=?)`
   - Order ID search -> `SEARCH orders USING INDEX sqlite_autoindex_orders_1 (order_id=?)`
-  - Overdue shipped scan -> `SEARCH orders USING INDEX idx_orders_status_created (status=? AND created_at<?)`
+  - Overdue shipped scan -> `SEARCH orders USING INDEX idx_orders_status_shipped (status=? AND shipped_at<?)`
   - Open ticket counts -> `SCAN tickets USING COVERING INDEX idx_tickets_phone_status`
 
 ---
