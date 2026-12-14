@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -170,13 +171,16 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
     with (eval_dir / "results_optimized.json").open("w", encoding="utf-8") as fh:
         json.dump(optimized_results, fh, indent=2, ensure_ascii=False)
 
-    # 3. Separate Cache Probe (exact repeat + near-paraphrase fuzzy + negative entity guard)
+    # 3. Separate Cache Probe in an isolated temp DB (idempotent across runs)
     seed_question = questions[0]  # "How do I make cold brew at home?"
-    exact_probe = optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=False)
     fuzzy_query = "How can I make cold brew at home please?"
-    fuzzy_probe = optimized_answer(fuzzy_query, country="IN", provider=active_provider, bypass_cache=False)
     neg_guard_query = "How do I make instant coffee at home?"
-    neg_guard_probe = optimized_answer(neg_guard_query, country="IN", provider=active_provider, bypass_cache=False)
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        probe_db = Path(tmp_dir) / "probe_cache.db"
+        optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=True, cache_db_path=probe_db)
+        exact_probe = optimized_answer(seed_question, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
+        fuzzy_probe = optimized_answer(fuzzy_query, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
+        neg_guard_probe = optimized_answer(neg_guard_query, country="IN", provider=active_provider, bypass_cache=False, cache_db_path=probe_db)
 
     cache_probe = {
         "seed_question": seed_question,
@@ -215,6 +219,7 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
     base_costs_inr: list[float] = []
     route_breakdown: dict[str, int] = {}
 
+    judge_pace_s = max(pace_s, 3.2) if pace_s > 0 else 0.0
     for idx, question in enumerate(questions, start=1):
         expected_text = expected_map[idx]
         b_item = baseline_results[idx - 1]
@@ -225,11 +230,11 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
 
         print(f"[Judge {idx:02d}/15] {question[:60]}")
         b_judge = judge_answer(question, expected_text, b_item["answer"], judge_provider="groq", judge_model=judge_model)
-        if pace_s > 0:
-            time.sleep(pace_s)
+        if judge_pace_s > 0:
+            time.sleep(judge_pace_s)
         o_judge = judge_answer(question, expected_text, o_item["answer"], judge_provider="groq", judge_model=judge_model)
-        if pace_s > 0:
-            time.sleep(pace_s)
+        if judge_pace_s > 0:
+            time.sleep(judge_pace_s)
 
         if b_judge["good"]:
             base_good_count += 1
