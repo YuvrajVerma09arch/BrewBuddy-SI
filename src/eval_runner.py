@@ -137,14 +137,15 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
         if idx not in expected_map:
             raise ValueError(f"Missing expected criterion #{idx} in eval/expected.md")
 
-    # 1. Baseline pass (exact PDF starter contract)
+    # 1. Baseline pass (exact PDF starter contract; pace gently so full-KB bursts stay under free-tier TPM)
+    baseline_pace_s = max(pace_s, 6.5) if pace_s > 0 else 0.0
     baseline_results: list[dict[str, Any]] = []
     for idx, question in enumerate(questions, start=1):
         print(f"[Baseline {idx:02d}/15] {question[:60]}")
         res = baseline.answer(question)
         baseline_results.append(res)
-        if pace_s > 0:
-            time.sleep(pace_s)
+        if baseline_pace_s > 0:
+            time.sleep(baseline_pace_s)
 
     root_dir = get_project_root()
     eval_dir = get_eval_dir()

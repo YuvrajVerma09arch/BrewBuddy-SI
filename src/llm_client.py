@@ -121,7 +121,14 @@ def _call_openai_compatible(
     if resp.status_code >= 400:
         # Keep only safe truncated response body, never headers/keys
         body_snippet = resp.text[:300]
-        raise _HTTPStatusError(resp.status_code, body_snippet)
+        retry_after: float | None = None
+        raw_ra = resp.headers.get("retry-after")
+        if raw_ra:
+            try:
+                retry_after = max(1.0, min(15.0, float(raw_ra.strip())))
+            except ValueError:
+                retry_after = None
+        raise _HTTPStatusError(resp.status_code, body_snippet, retry_after=retry_after)
 
     data = resp.json()
     choices = data.get("choices") or []
@@ -321,7 +328,8 @@ def call_llm(
                     attempt + 1,
                 )
                 if exc.status_code in RETRYABLE_STATUS_CODES and attempt == 0:
-                    time.sleep(1.0)
+                    wait_s = exc.retry_after if (exc.status_code == 429 and exc.retry_after) else 1.0
+                    time.sleep(wait_s)
                     continue
                 break
             except (httpx.TimeoutException, httpx.TransportError) as exc:
