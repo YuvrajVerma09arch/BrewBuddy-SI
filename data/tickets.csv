@@ -1,0 +1,51 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9968716573,2026-11-09T00:23:03,instagram,"Order DB11098 arrived with one bottle slightly leaking, please help.",resolved
+T504,9751662236,2026-11-21T04:25:05,whatsapp,"App shows DB11042 delivered today, but I have not received the box yet.",resolved
+T505,9750477742,2026-11-23T00:32:08,instagram,"App shows DB10887 delivered today, but I have not received the box yet.",resolved
+T506,7014670638,2026-11-30T14:22:34,email,"Mera order DB11188 abhi tak nahi aaya, please check urgently.",open
+T507,9712550658,2026-12-01T18:09:00,web,"Mera order DB10371 abhi tak nahi aaya, please check urgently.",open
+T508,8817532195,2026-12-02T01:11:54,instagram,"Mera order DB10583 abhi tak nahi aaya, please check urgently.",open
+T509,9168802946,2026-12-02T05:13:29,instagram,"Mera order DB10785 abhi tak nahi aaya, please check urgently.",open
+T510,8825457816,2026-12-06T17:50:50,web,"Mera order DB11045 abhi tak nahi aaya, please check urgently.",open
+T511,8774245343,2026-12-07T16:22:21,web,"Could you share expected delivery date for DB10685 (Shadowfax)?",resolved
+T512,9645507920,2026-12-08T05:58:50,web,"Where is my order DB10423? Tracking shows in transit.",resolved
+T513,9750308572,2026-12-08T11:19:22,web,"Could you share expected delivery date for DB11012 (BlueDart)?",resolved
+T514,9976481885,2026-12-09T06:26:03,instagram,"Where is my order DB10481? Tracking shows in transit.",resolved
+T515,6384990607,2026-12-09T09:50:03,web,"Could you share expected delivery date for DB10594 (BlueDart)?",resolved
+T516,9189379016,2026-12-09T15:03:15,web,"Courier returned DB10775, when will I get my refund?",resolved
+T517,9980027662,2026-12-10T03:13:59,whatsapp,"App shows DB10301 delivered today, but I have not received the box yet.",resolved
+T518,9840728046,2026-12-10T05:02:00,whatsapp,"Received DB11016, need GST invoice copy on email please.",open
+T519,9845495029,2026-12-10T12:17:24,instagram,"Order DB11067 shipped more than a week ago and tracking hasn't moved. Where is it?",open
+T520,7043704923,2026-12-10T14:08:18,email,"Hi team, still waiting for DB10735. AWB DL912323 is stuck in transit since last week!",open
+T521,8725659979,2026-12-11T02:52:01,web,"Mera order DB10476 abhi tak nahi aaya, please check urgently.",open
+T522,9671308842,2026-12-11T20:31:50,web,"App shows DB10859 delivered today, but I have not received the box yet.",open
+T523,9198641164,2026-12-12T11:51:25,email,"App shows DB10340 delivered today, but I have not received the box yet.",open
+T524,9671780854,2026-12-12T17:07:05,web,"Order DB10545 arrived with one bottle slightly leaking, please help.",open
+T525,8825457816,2026-12-12T23:39:16,email,"Following up again on DB11045 — no update received since yesterday!",open
+T526,9159512272,2026-12-13T02:39:25,web,"Where is my order DB11189? Tracking shows in transit.",open
+T527,9613176186,2026-12-13T06:58:01,email,"Mera order DB11111 abhi tak nahi aaya, please check urgently.",open
+T528,6323769360,2026-12-13T07:10:11,whatsapp,"Tracking says DB11051 is returning to origin — please re-ship or refund.",open
+T529,8885647532,2026-12-13T09:29:06,instagram,"Can you share tracking link for DB11054? Need it before weekend.",open
+T530,8755150390,2026-12-13T09:29:57,whatsapp,"Tracking says DB10512 is returning to origin — please re-ship or refund.",open
+T531,9613176186,2026-12-13T11:03:50,email,"Following up again on DB11111 — no update received since yesterday!",open
+T532,8746540265,2026-12-13T11:04:24,instagram,"Please check delivery update for order DB11014.",open
+T533,8873584863,2026-12-13T12:23:03,web,"Order DB10776 shipped more than a week ago and tracking hasn't moved. Where is it?",open
+T534,9159512272,2026-12-13T12:37:09,whatsapp,"Following up again on DB11189 — no update received since yesterday!",open
+T535,9671780854,2026-12-13T12:42:24,whatsapp,"Following up again on DB10545 — no update received since yesterday!",open
+T536,8863514837,2026-12-13T14:59:16,instagram,"Where is my order DB10804? Tracking shows in transit.",open
+T537,8873584863,2026-12-13T15:07:59,instagram,"Following up again on DB10776 — no update received since yesterday!",open
+T538,9958841557,2026-12-13T18:03:31,web,"Tracking says DB11036 is returning to origin — please re-ship or refund.",open
+T539,9613176186,2026-12-13T19:16:46,instagram,"Second message regarding DB11111: please respond urgently.",open
+T540,8882498004,2026-12-13T21:17:53,email,"Please check delivery update for order DB10673.",open
+T541,8755150390,2026-12-14T01:27:31,email,"Following up again on DB10512 — no update received since yesterday!",open
+T542,9686745380,2026-12-14T02:35:52,web,"My order DB10874 has been in packed status, when will it ship?",open
+T543,9628639738,2026-12-14T06:24:14,email,"Can you share tracking link for DB10660? Need it before weekend.",open
+T544,9126706752,2026-12-14T08:30:56,web,"Order DB10950 packed dikha raha hai — dispatch kab hoga?",open
+T545,9628639738,2026-12-14T09:26:58,whatsapp,"Following up again on DB10660 — no update received since yesterday!",open
+T546,9681826922,2026-12-14T09:47:59,instagram,"Order DB10547 packed dikha raha hai — dispatch kab hoga?",open
+T547,6337828932,2026-12-14T10:15:31,instagram,"Please check delivery update for order DB11060.",open
+T548,9876599999,2026-12-14T11:20:00,whatsapp,"UPI payment got debited 20 mins ago for Cold Brew, but I cannot see my Order ID.",open
+T549,8839436733,2026-12-14T13:07:38,web,"My order DB10802 has been in packed status, when will it ship?",open
+T550,8839436733,2026-12-14T13:37:40,email,"Following up again on DB10802 — no update received since yesterday!",open
