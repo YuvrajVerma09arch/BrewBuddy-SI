@@ -179,7 +179,7 @@ def run_benchmark(provider: str | None = None, pace_s: float = 0.35) -> dict[str
     active_provider = (provider or get_default_provider()).strip().lower()
     judge_model = get_judge_model()
     pricing = load_pricing()
-    usd_to_inr = float(pricing.get("usd_to_inr", 85.0))
+    usd_to_inr = float(pricing.get("usd_to_inr", 92.15))
     cost_formula = str(pricing.get("formula", ""))
     baseline_model = get_provider_models(active_provider)["big"]
 

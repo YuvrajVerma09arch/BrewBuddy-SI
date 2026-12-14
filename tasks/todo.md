@@ -28,7 +28,7 @@
 - [ ] `kb/kb-001.txt`..`kb/kb-020.txt` exist (and no other files exist inside `kb/`).
 - [ ] `kb-001`..`kb-005` match PDF wording; `kb-006`..`kb-020` cover `brewing`, `storage`, `caffeine`, `products`, `offers`, `orders`, `health-safety` with INR prices consistent with `orders.csv`.
 - [ ] `config/countries.json` defines `IN` and `AE` overlays (currency, catalog prices, shipping SLA, greetings, support handover).
-- [ ] `config/pricing.json` defines `usd_to_inr: 85.0`, the exact formula, and USD/1M token rates for all Groq, Gemini, and TokenRouter models.
+- [ ] `config/pricing.json` defines `usd_to_inr: 92.15`, the exact formula, and USD/1M token rates for all Groq, Gemini, and TokenRouter models.
 **Verification:**
 - [ ] `python3 -c 'import glob, json; assert len(glob.glob("kb/kb-*.txt")) == 20; json.load(open("config/countries.json")); json.load(open("config/pricing.json")); print("OK")'`
 **Dependencies:** Task 1

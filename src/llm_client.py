@@ -54,7 +54,7 @@ def strip_thinking(text: str) -> str:
 def get_model_rates(model: str) -> tuple[float, float, float]:
     """Return (input_per_1m_usd, output_per_1m_usd, usd_to_inr) for a model."""
     pricing = load_pricing()
-    usd_to_inr = float(pricing.get("usd_to_inr", 85.0))
+    usd_to_inr = float(pricing.get("usd_to_inr", 92.15))
     models = pricing.get("models", {})
     info = models.get(model)
     if info is None:

@@ -14,7 +14,7 @@
   - `src/generate_data.py` — Deterministic (`SEED = 42`) generator for `data/orders.csv` (1,000 rows) and `data/tickets.csv` (50 rows).
   - `src/db.py` — SQLite (`data/brewbuddy.db`) schema, 5 B-tree indexes, parameterized search (`phone` / `order_id` / `awb`), flags (`shipped_over_7d`, `multi_open_tickets`), suggested reply templates, and ticket resolution persistence.
   - `src/api.py` — FastAPI REST API (`/api/health`, `/api/config`, `/api/chat`, `/api/eval/results`, `/api/support/*`), Pydantic validation, security headers, CORS allowlist, and optional `frontend/dist/` serving.
-- `config/` — `countries.json` (`IN` and `AE` overlays) and `pricing.json` (`usd_to_inr: 85.0`, USD/1M model rates, cost formula).
+- `config/` — `countries.json` (`IN` and `AE` overlays) and `pricing.json` (`usd_to_inr: 92.15`, USD/1M model rates, cost formula).
 - `kb/` — Exactly 20 knowledge base text files (`kb-001.txt`..`kb-020.txt`). Keep no extra files here (`baseline.py` globs `kb/*`).
 - `data/` — Tracked CSV fixtures (`orders.csv`, `tickets.csv`) and gitignored runtime SQLite DBs (`brewbuddy.db`, `cache.db`).
 - `eval/` — `questions.txt` (15 questions), `expected.md` (15 rubrics), `results_baseline.json`, `results_optimized.json`, `judge_report.json`.

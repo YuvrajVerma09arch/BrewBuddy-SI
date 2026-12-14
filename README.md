@@ -67,8 +67,8 @@ Measured across all **15 questions** in `eval/questions.txt` against `eval/expec
 
 | Version | Model(s) | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |
 |---|---|---:|---:|---:|---:|---:|
-| **Baseline** (`baseline.py`) | `openai/gpt-oss-120b` (Groq Big) | `1169.3` | `199.6` | `₹25.09` | `1.58s` | `12/15` (avg `4.6/5`) |
-| **Mine (`src/brew_buddy.py`)** | `qwen/qwen3.8-27b` (7) · `openai/gpt-oss-120b` (6) · Skip-LLM (2) | `261.9` (**-77.6%**) | `90.2` (**-54.81%**) | `₹6.51` (**-74.05%**) | `0.8s` (**-49.37%**) | **`15/15`** (avg `5.0/5`, **+3** delta) |
+| **Baseline** (`baseline.py`) | `openai/gpt-oss-120b` (Groq Big) | `1169.3` | `199.6` | `₹27.20` | `1.58s` | `12/15` (avg `4.6/5`) |
+| **Mine (`src/brew_buddy.py`)** | `qwen/qwen3.8-27b` (7) · `openai/gpt-oss-120b` (6) · Skip-LLM (2) | `261.9` (**-77.6%**) | `90.2` (**-54.81%**) | `₹7.05` (**-74.05%**) | `0.8s` (**-49.37%**) | **`15/15`** (avg `5.0/5`, **+3** delta) |
 
 **Why quality jumped from `12/15` to `15/15` while cutting tokens and cost:**
 - **Q6** (*"Mera order DB10231 kab tak milega, kaha hai?"*): Baseline replied in Devanagari Hindi without echoing `DB10231` (judge `3/5`); Brew Buddy's deterministic Hinglish Skip-LLM handover echoed `DB10231` in `0.0002s` at `0` tokens (`5/5`).
@@ -79,10 +79,10 @@ Measured across all **15 questions** in `eval/questions.txt` against `eval/expec
 All per-1,000-question estimates in `src/llm_client.py` and `eval/judge_report.json` use:
 
 ```text
-est_cost_per_1k_inr = ((avg_in_tokens * rate_in + avg_out_tokens * rate_out) / 1_000_000) * 85.0 * 1000
+est_cost_per_1k_inr = ((avg_in_tokens * rate_in + avg_out_tokens * rate_out) / 1_000_000) * 92.15 * 1000
 ```
 
-where `usd_to_inr = 85.0` and model rates (`USD / 1M tokens`) are configured in `config/pricing.json`:
+where `usd_to_inr = 92.15` (live USD→INR rate at time of writing, owner-verified) and model rates (`USD / 1M tokens`) are configured in `config/pricing.json`:
 
 | Provider | Model | Tier | Input ($ / 1M) | Output ($ / 1M) |
 |---|---|---|---:|---:|

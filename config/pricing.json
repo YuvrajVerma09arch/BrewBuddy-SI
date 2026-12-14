@@ -1,5 +1,5 @@
 {
-  "usd_to_inr": 85.0,
+  "usd_to_inr": 92.15,
   "formula": "((in_tokens * rate_in + out_tokens * rate_out) / 1_000_000) * usd_to_inr * 1000",
   "models": {
     "openai/gpt-oss-120b": {

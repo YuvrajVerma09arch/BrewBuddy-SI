@@ -3,7 +3,7 @@
   "provider": "groq",
   "judge_model": "openai/gpt-oss-120b",
   "cost_formula": "((in_tokens * rate_in + out_tokens * rate_out) / 1_000_000) * usd_to_inr * 1000",
-  "usd_to_inr": 85.0,
+  "usd_to_inr": 92.15,
   "summary": {
     "baseline": {
       "version": "Baseline",
@@ -11,7 +11,7 @@
       "questions_count": 15,
       "avg_input_tokens": 1169.3,
       "avg_output_tokens": 199.6,
-      "est_cost_per_1k_inr": 25.09,
+      "est_cost_per_1k_inr": 27.2,
       "avg_latency_s": 1.58,
       "good_answers": 12,
       "avg_score": 4.6
@@ -21,7 +21,7 @@
       "questions_count": 15,
       "avg_input_tokens": 261.9,
       "avg_output_tokens": 90.2,
-      "est_cost_per_1k_inr": 6.51,
+      "est_cost_per_1k_inr": 7.05,
       "avg_latency_s": 0.8,
       "good_answers": 15,
       "avg_score": 5.0,
@@ -76,7 +76,7 @@
         "input_tokens": 1164,
         "output_tokens": 238,
         "latency_s": 1.38,
-        "est_cost_inr": 0.026979,
+        "est_cost_inr": 0.029248,
         "judge": {
           "good": true,
           "score": 5,
@@ -97,7 +97,7 @@
         "input_tokens": 211,
         "output_tokens": 52,
         "latency_s": 0.667,
-        "est_cost_inr": 0.002496,
+        "est_cost_inr": 0.002706,
         "judge": {
           "good": true,
           "score": 5,
@@ -114,7 +114,7 @@
         "input_tokens": 1172,
         "output_tokens": 240,
         "latency_s": 2.56,
-        "est_cost_inr": 0.027183,
+        "est_cost_inr": 0.02947,
         "judge": {
           "good": true,
           "score": 5,
@@ -137,7 +137,7 @@
         "input_tokens": 313,
         "output_tokens": 62,
         "latency_s": 0.669,
-        "est_cost_inr": 0.003393,
+        "est_cost_inr": 0.003679,
         "judge": {
           "good": true,
           "score": 5,
@@ -154,7 +154,7 @@
         "input_tokens": 1166,
         "output_tokens": 209,
         "latency_s": 1.33,
-        "est_cost_inr": 0.025526,
+        "est_cost_inr": 0.027673,
         "judge": {
           "good": true,
           "score": 5,
@@ -177,7 +177,7 @@
         "input_tokens": 332,
         "output_tokens": 116,
         "latency_s": 2.023,
-        "est_cost_inr": 0.010149,
+        "est_cost_inr": 0.011003,
         "judge": {
           "good": true,
           "score": 5,
@@ -194,7 +194,7 @@
         "input_tokens": 1173,
         "output_tokens": 175,
         "latency_s": 0.96,
-        "est_cost_inr": 0.023881,
+        "est_cost_inr": 0.02589,
         "judge": {
           "good": true,
           "score": 5,
@@ -217,7 +217,7 @@
         "input_tokens": 364,
         "output_tokens": 141,
         "latency_s": 1.055,
-        "est_cost_inr": 0.011832,
+        "est_cost_inr": 0.012827,
         "judge": {
           "good": true,
           "score": 5,
@@ -234,7 +234,7 @@
         "input_tokens": 1165,
         "output_tokens": 120,
         "latency_s": 0.96,
-        "est_cost_inr": 0.020974,
+        "est_cost_inr": 0.022738,
         "judge": {
           "good": true,
           "score": 5,
@@ -270,7 +270,7 @@
         "input_tokens": 1169,
         "output_tokens": 232,
         "latency_s": 1.87,
-        "est_cost_inr": 0.026737,
+        "est_cost_inr": 0.028986,
         "judge": {
           "good": false,
           "score": 3,
@@ -306,7 +306,7 @@
         "input_tokens": 1160,
         "output_tokens": 69,
         "latency_s": 1.5,
-        "est_cost_inr": 0.018309,
+        "est_cost_inr": 0.019849,
         "judge": {
           "good": true,
           "score": 5,
@@ -325,7 +325,7 @@
         "input_tokens": 168,
         "output_tokens": 46,
         "latency_s": 0.65,
-        "est_cost_inr": 0.002081,
+        "est_cost_inr": 0.002256,
         "judge": {
           "good": true,
           "score": 5,
@@ -342,7 +342,7 @@
         "input_tokens": 1176,
         "output_tokens": 214,
         "latency_s": 1.07,
-        "est_cost_inr": 0.025908,
+        "est_cost_inr": 0.028087,
         "judge": {
           "good": true,
           "score": 5,
@@ -365,7 +365,7 @@
         "input_tokens": 358,
         "output_tokens": 163,
         "latency_s": 1.017,
-        "est_cost_inr": 0.012878,
+        "est_cost_inr": 0.013961,
         "judge": {
           "good": true,
           "score": 5,
@@ -382,7 +382,7 @@
         "input_tokens": 1163,
         "output_tokens": 257,
         "latency_s": 1.33,
-        "est_cost_inr": 0.027935,
+        "est_cost_inr": 0.030285,
         "judge": {
           "good": true,
           "score": 5,
@@ -405,7 +405,7 @@
         "input_tokens": 315,
         "output_tokens": 75,
         "latency_s": 0.653,
-        "est_cost_inr": 0.003672,
+        "est_cost_inr": 0.003981,
         "judge": {
           "good": true,
           "score": 5,
@@ -422,7 +422,7 @@
         "input_tokens": 1164,
         "output_tokens": 472,
         "latency_s": 1.94,
-        "est_cost_inr": 0.038913,
+        "est_cost_inr": 0.042186,
         "judge": {
           "good": false,
           "score": 3,
@@ -444,7 +444,7 @@
         "input_tokens": 263,
         "output_tokens": 59,
         "latency_s": 0.517,
-        "est_cost_inr": 0.002992,
+        "est_cost_inr": 0.003244,
         "judge": {
           "good": true,
           "score": 5,
@@ -461,7 +461,7 @@
         "input_tokens": 1172,
         "output_tokens": 90,
         "latency_s": 0.79,
-        "est_cost_inr": 0.019533,
+        "est_cost_inr": 0.021176,
         "judge": {
           "good": true,
           "score": 5,
@@ -480,7 +480,7 @@
         "input_tokens": 180,
         "output_tokens": 36,
         "latency_s": 0.618,
-        "est_cost_inr": 0.001958,
+        "est_cost_inr": 0.002123,
         "judge": {
           "good": true,
           "score": 5,
@@ -497,7 +497,7 @@
         "input_tokens": 1178,
         "output_tokens": 149,
         "latency_s": 1.04,
-        "est_cost_inr": 0.022618,
+        "est_cost_inr": 0.024521,
         "judge": {
           "good": true,
           "score": 5,
@@ -520,7 +520,7 @@
         "input_tokens": 354,
         "output_tokens": 145,
         "latency_s": 0.996,
-        "est_cost_inr": 0.011908,
+        "est_cost_inr": 0.01291,
         "judge": {
           "good": true,
           "score": 5,
@@ -537,7 +537,7 @@
         "input_tokens": 1164,
         "output_tokens": 63,
         "latency_s": 2.09,
-        "est_cost_inr": 0.018054,
+        "est_cost_inr": 0.019573,
         "judge": {
           "good": false,
           "score": 3,
@@ -560,7 +560,7 @@
         "input_tokens": 319,
         "output_tokens": 28,
         "latency_s": 0.523,
-        "est_cost_inr": 0.00274,
+        "est_cost_inr": 0.002971,
         "judge": {
           "good": true,
           "score": 5,
@@ -577,7 +577,7 @@
         "input_tokens": 1178,
         "output_tokens": 208,
         "latency_s": 1.89,
-        "est_cost_inr": 0.025628,
+        "est_cost_inr": 0.027783,
         "judge": {
           "good": true,
           "score": 5,
@@ -600,7 +600,7 @@
         "input_tokens": 370,
         "output_tokens": 202,
         "latency_s": 1.231,
-        "est_cost_inr": 0.015019,
+        "est_cost_inr": 0.016283,
         "judge": {
           "good": true,
           "score": 5,
@@ -617,7 +617,7 @@
         "input_tokens": 1175,
         "output_tokens": 258,
         "latency_s": 2.92,
-        "est_cost_inr": 0.028139,
+        "est_cost_inr": 0.030506,
         "judge": {
           "good": true,
           "score": 5,
@@ -640,7 +640,7 @@
         "input_tokens": 381,
         "output_tokens": 228,
         "latency_s": 1.414,
-        "est_cost_inr": 0.016486,
+        "est_cost_inr": 0.017872,
         "judge": {
           "good": true,
           "score": 5,
