@@ -15,6 +15,15 @@
   Note: the `sk-…` pattern also redacts some hyphenated-word fragments
   (e.g. `risk-sensitive…`) — false positives accepted in favour of safety.
 
+## Where the opening master prompt is
+
+The author's opening prompt (PDF attachment + "ayo … we are chossing the part B
+and C … implement all 4 things … leave the AI_NOTES.md for me …") is preserved
+verbatim at lines ~134–153 of the transcript txt (it appears twice back-to-back,
+and again around line 1875 from later context reloads). `strings` extraction
+follows DB page order rather than step order, so early lines are tool-call/ID
+noise from neighbouring steps — search for `appened in .env` to land on it.
+
 The subsequent review/fix pass (cost-conversion correction, markdown rendering,
 `shipped_at` flag semantics, eval-runner fixes) was done by the human author
 directing OpenCode; those changes are in git history with descriptive messages.
