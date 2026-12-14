@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { sendChat } from '../api/client.js';
 import { formatInr, getRouteMeta } from '../utils/format.js';
 import { EvalPanel } from './EvalPanel.jsx';
+import { MarkdownText } from './MarkdownText.jsx';
 import { SendPlaneIcon, SparkleBeanIcon } from './Icons.jsx';
 
 const PRESET_QUESTIONS = [
@@ -385,7 +386,7 @@ export function BrewBuddyTab({ config, health }) {
                       />
                       <span>Brew Buddy</span>
                     </div>
-                    <div>{msg.text}</div>
+                    <MarkdownText text={msg.text} />
                   </div>
                   {msg.trace && <PipelineTraceChips trace={msg.trace} />}
                 </div>

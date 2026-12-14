@@ -756,6 +756,28 @@ h4 {
   border-bottom-left-radius: 6px;
 }
 
+/* Safe markdown-lite rendering for LLM answers (MarkdownText.jsx) */
+.md-text p {
+  margin: 0 0 0.55rem;
+}
+.md-text p:last-child,
+.md-text ul:last-child {
+  margin-bottom: 0;
+}
+.md-text ul {
+  margin: 0.2rem 0 0.55rem;
+  padding-left: 1.3rem;
+}
+.md-text li {
+  margin-bottom: 0.25rem;
+}
+.md-text li:last-child {
+  margin-bottom: 0;
+}
+.md-text .md-heading {
+  font-weight: 700;
+}
+
 .assistant-head {
   display: flex;
   align-items: center;

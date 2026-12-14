@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchEvalResults } from '../api/client.js';
 import { formatDateTime, formatInr, getRouteMeta } from '../utils/format.js';
 import { ChartSparkIcon, CheckStampIcon, RefreshSpinIcon } from './Icons.jsx';
+import { MarkdownText } from './MarkdownText.jsx';
 
 export function EvalPanel() {
   const [data, setData] = useState(null);
@@ -169,7 +170,7 @@ export function EvalPanel() {
                 </span>
                 <span className="kpi-base">
                   vs {baseline.good_answers}/{baseline.questions_count} (avg{' '}
-                  {optimized.avg_score}/5)
+                  {baseline.avg_score}/5)
                 </span>
               </div>
               <span className="kpi-delta">
@@ -328,9 +329,9 @@ export function EvalPanel() {
                           <div style={{ fontWeight: 700, marginBottom: '0.4rem' }}>
                             Baseline Answer ({row.baseline?.latency_s}s)
                           </div>
-                          <p style={{ margin: '0 0 0.6rem', whiteSpace: 'pre-wrap' }}>
-                            {row.baseline?.answer}
-                          </p>
+                          <div style={{ margin: '0 0 0.6rem' }}>
+                            <MarkdownText text={row.baseline?.answer} />
+                          </div>
                           <div className="eval-expected">
                             <strong>Judge:</strong> {row.baseline?.judge?.reason}
                           </div>
@@ -340,9 +341,9 @@ export function EvalPanel() {
                           <div style={{ fontWeight: 700, marginBottom: '0.4rem' }}>
                             Brew Buddy Answer ({row.optimized?.model}, {row.optimized?.latency_s}s)
                           </div>
-                          <p style={{ margin: '0 0 0.6rem', whiteSpace: 'pre-wrap' }}>
-                            {row.optimized?.answer}
-                          </p>
+                          <div style={{ margin: '0 0 0.6rem' }}>
+                            <MarkdownText text={row.optimized?.answer} />
+                          </div>
                           <div className="trace-strip" style={{ marginBottom: '0.45rem' }}>
                             <span className="trace-chip">
                               KB:{' '}
